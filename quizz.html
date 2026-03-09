@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz</title>
+    <script src="quizz.js" defer></script>
+    <style>
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        * {
+
+            font-family: "Roboto", sans-serif;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        #home {
+            width: 100%;
+
+            height: 100%;
+            background-image: url(quiz-home-page.jpeg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            /* flex */
+            justify-content: center;
+            align-items: end;
+            padding: 14%;
+        }
+
+        #start {
+            font-size: 48px;
+            padding: 1%;
+            color: white;
+            font-weight: 900;
+            text-shadow: 0 0 20px black;
+            border: 5px solid white;
+            background-color: transparent;
+            box-shadow: 0 0 20px black;
+        }
+
+        #start:hover {
+            cursor: pointer;
+            transition: 0.5s;
+            background-color: white;
+            color: #744014;
+            text-shadow: none;
+        }
+
+        #types {
+            padding: 5% 29%;
+            display: none;
+            text-align: center;
+            height: 100%;
+            width: 100%;
+            background-image: url(quiz-type-page.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .big {
+            font-weight: 900;
+        }
+
+        .welcome {
+            line-height: 7rem;
+            font-weight: 500;
+            font-size: 108px;
+            color: white;
+            box-shadow: 0 0 50px #744014;
+            padding: 1%;
+        }
+
+        .sub-welcome {
+            opacity: 0.8;
+            color: white;
+            margin-top: 5%;
+            margin-bottom: 8%;
+            font-size: 32px;
+        }
+
+        .select {
+            width: 80%;
+            margin: 6% 10%;
+            text-align: center;
+            background-color: #AD8D68;
+            box-shadow: 0 0 20px white;
+            font-size: 48px;
+            color: white;
+            font-weight: 900;
+            cursor: pointer;
+            padding: 2% 0;
+        }
+
+        .select:hover {
+            transition: 0.5s;
+            transform: scale(1.1) translateY(-10px);
+            animation: bandw 7.5s ease-in infinite;
+        }
+
+        @keyframes bandw {
+            0% {
+                box-shadow: none;
+            }
+
+            10% {
+                box-shadow: 0 0 20px white;
+            }
+
+            20% {
+                box-shadow: none;
+            }
+
+            30% {
+                box-shadow: 0 0 20px white;
+            }
+
+            40% {
+                box-shadow: none;
+            }
+
+            50% {
+                box-shadow: 0 0 20px white;
+            }
+
+            60% {
+                box-shadow: none;
+            }
+
+            70% {
+                box-shadow: 0 0 20px white;
+            }
+
+            80% {
+                box-shadow: none;
+            }
+
+            90% {
+                box-shadow: 0 0 20px white;
+            }
+        }
+
+        #quiz-page {
+            width: 100%;
+            height: 100%;
+            background-image: url(quiz-page-back.jpeg);
+            background-size: cover;
+            background-position: center;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content {
+            width: 82%;
+            height: 85%;
+            box-shadow: 0 0 100px black;
+            border: 10px solid white;
+            padding: 3%;
+        }
+
+        #ques {
+            width: 100%;
+            height: 40%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .asking {
+            text-shadow: 0 0 20px white;
+            font-size: 64px;
+        }
+
+        .boxing {
+            padding: 1.5%;
+            border: 5px solid white;
+            box-shadow: 0 0 20px gray;
+        }
+
+        #options {
+            width: 100%;
+            height: 60%;
+            padding: 3% 2%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .opt {
+            cursor: pointer;
+            text-align: center;
+            color: white;
+            border-radius: 10px;
+            padding: 1%;
+            font-size: 44px;
+            font-weight: 900;
+            border: 4px solid white;
+            box-shadow: 0 0 20px gray;
+            width: 35%;
+        }
+
+        .opt:hover {
+            transition: 0.5s;
+            background-color: white;
+            color: black;
+        }
+
+        .wrong-ans {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            50% {
+                transform: translateX(10px);
+            }
+
+            75% {
+                transform: translateX(-10px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        #result-page{
+            width: 100%;
+            height: 100%;
+            background-image: url(quiz-page-back.jpeg);
+            background-size: cover;
+            background-position: center;
+            padding: 5% 35%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        #progress{
+            width: 50%;
+            height: 5%;
+            border: 2px solid white;
+        }
+        #complete{
+            height: 100%;
+            width: 0%;
+            background-color: white;
+        }
+
+        #face{
+            border-radius: 70px;
+            margin-bottom: 15%;
+        }
+        .marking{
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 10px black inset;
+            padding: 5%;
+            font-size: 3.5rem;
+            text-shadow: 0 0 3px white;
+            margin-bottom: 15%;
+        }
+
+        #menu{
+            font-size: 36px;
+            padding: 3%;
+            color: white;
+            font-weight: 900;
+            text-shadow: 0 0 20px black;
+            border: 4px solid white;
+            background-color: transparent;
+            box-shadow: 0 0 20px black;
+        }
+
+        #menu:hover{
+            cursor: pointer;
+            transition: 0.5s;
+            background-color: white;
+            color: #744014;
+            text-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="home">
+        <button id="start">Start Game</button>
+    </section>
+    <section id="types">
+        <h1 class="welcome">Welcome to the <span class="big">Frontend Quiz!</span></h1>
+        <h2 class="sub-welcome">Pick a subject to get started</h2>
+        <div class="select">HTML</div>
+        <div class="select">CSS</div>
+        <div class="select">JavaScript</div>
+        <div class="select">Accessibility</div>
+    </section>
+
+    <section id="quiz-page">
+        <div class="content">
+            <div id="ques">
+                <h1 class="asking boxing">Question <span id="ques-no">1</span></h1>
+                <h1 class="asking" id="ques-quiz">Which tag is used to take input from user?</h1>
+            </div>
+            <div id="options">
+                <buttton class="opt" id="opt1">Form</buttton>
+                <buttton class="opt" id="opt2">Div</buttton>
+                <buttton class="opt" id="opt3">Input</buttton>
+                <buttton class="opt" id="opt4">Label</buttton>
+                <div id="progress">
+                    <div id="complete"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="result-page">
+        <img src="result-faces (1).jpg" id="face">
+        <h1 class="marking"><span id="right-ans">0</span><br>----<br>10</h1>
+        <button id="menu" type="submit">Go to menu</button>
+    </section>
+
+</body>
+
+</html>
